@@ -1,19 +1,76 @@
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'dart:io';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
   @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  File? _profileImage;
+  final ImagePicker _picker = ImagePicker();
+
+  Future<void> _pickImage(ImageSource source) async {
+    final XFile? pickedImage = await _picker.pickImage(
+      source: source,
+      imageQuality: 80,
+    );
+
+    if (pickedImage == null) return;
+
+    setState(() {
+      _profileImage = File(pickedImage.path);
+    });
+  }
+
+  void _showPhotoOptions() {
+    showModalBottomSheet(
+      context: context,
+      builder: (context) {
+        return SafeArea(
+          child: Wrap(
+            children: [
+              ListTile(
+                leading: const Icon(Icons.photo_library),
+                title: const Text('Elegir desde galería'),
+                onTap: () {
+                  Navigator.pop(context);
+                  _pickImage(ImageSource.gallery);
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.camera_alt),
+                title: const Text('Tomar foto'),
+                onTap: () {
+                  Navigator.pop(context);
+                  _pickImage(ImageSource.camera);
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final ImageProvider profileImage = _profileImage != null
+        ? FileImage(_profileImage!)
+        : const AssetImage('assets/images/logo_volu.png');
+
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: Stack(
           fit: StackFit.expand,
           children: [
             Image.asset(
-              'assets/images/volu4.png',
-              fit: BoxFit.cover,
-            ),
+              'assets/images/volu4.png', 
+              fit: BoxFit.cover
+            )
           ],
         ),
         toolbarHeight: 80,
@@ -24,32 +81,21 @@ class ProfileScreen extends StatelessWidget {
           children: [
             const SizedBox(height: 20),
 
-            // Foto de perfil
-            const CircleAvatar(
-              radius: 60,
-              backgroundImage: AssetImage(
-                'assets/images/logo_volu.png',
-              ),
-            ),
+            //foto de perfil
+            CircleAvatar(radius: 60, backgroundImage: profileImage),
 
             const SizedBox(height: 15),
 
             const Text(
               "nombre_voluntario",
-              style: TextStyle(
-                fontSize: 26,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 5),
 
             const Text(
               "correo@teleton.cl",
-              style: TextStyle(
-                color: Colors.grey,
-                fontSize: 16,
-              ),
+              style: TextStyle(color: Colors.grey, fontSize: 16),
             ),
 
             const SizedBox(height: 5),
@@ -69,10 +115,7 @@ class ProfileScreen extends StatelessWidget {
               leading: const Icon(Icons.photo, color: Colors.white),
               title: const Text(
                 "Cambiar foto de perfil",
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 16,
-                ),
+                style: TextStyle(color: Colors.white, fontSize: 16),
               ),
               trailing: const Icon(
                 Icons.arrow_forward_ios,
@@ -82,7 +125,7 @@ class ProfileScreen extends StatelessWidget {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
-              onTap: () {},
+              onTap: _showPhotoOptions, //NO GUARDA LOCAL AÚN
             ),
 
             const SizedBox(height: 12),
@@ -91,10 +134,7 @@ class ProfileScreen extends StatelessWidget {
               leading: const Icon(Icons.badge, color: Colors.white),
               title: const Text(
                 "Cambiar nombre",
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 16,
-                ),
+                style: TextStyle(color: Colors.white, fontSize: 16),
               ),
               trailing: const Icon(
                 Icons.arrow_forward_ios,
@@ -113,10 +153,7 @@ class ProfileScreen extends StatelessWidget {
               leading: const Icon(Icons.email, color: Colors.white),
               title: const Text(
                 "Cambiar correo",
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 16,
-                ),
+                style: TextStyle(color: Colors.white, fontSize: 16),
               ),
               trailing: const Icon(
                 Icons.arrow_forward_ios,
