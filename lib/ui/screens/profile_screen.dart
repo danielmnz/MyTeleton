@@ -33,6 +33,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         return SafeArea(
           child: Wrap(
             children: [
+              
               ListTile(
                 leading: const Icon(Icons.photo_library),
                 title: const Text('Elegir desde galería'),
@@ -79,6 +80,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
+            const Text(
+              "Programas",
+              style: TextStyle(
+                fontSize: 30,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+
             const SizedBox(height: 20),
 
             //foto de perfil

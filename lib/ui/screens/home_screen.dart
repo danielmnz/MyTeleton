@@ -4,6 +4,7 @@ import 'package:myteleton/ui/screens/activity_screen.dart';
 import 'package:myteleton/ui/screens/attendance_screen.dart';
 import 'package:myteleton/ui/screens/profile_screen.dart';
 import 'package:myteleton/ui/screens/programs_screen.dart';
+import 'package:myteleton/ui/screens/settings_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -102,10 +103,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: Column(
                         children: [
                           Image.asset(
-                            'assets/images/volu1.png',
-                            width: 150,
-                            height: 150,
-                            //fit: BoxFit.cover,
+                            'assets/images/perfil.jpg',
+                            //width: 200,
+                            //height: 150,
+                            fit: BoxFit.cover,
                           ),
                           SizedBox(height: 10),
                           Center(
@@ -145,10 +146,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: Column(
                         children: [
                           Image.asset(
-                            'assets/images/volu2.png',
-                            width: 150,
-                            height: 150,
-                            //fit: BoxFit.cover,
+                            'assets/images/equipo.jpg',
+                            //width: 200,
+                            //height: 150,
+                            fit: BoxFit.cover,
                           ),
                           SizedBox(height: 10),
                           Center(
@@ -341,6 +342,12 @@ class _HomeScreenState extends State<HomeScreen> {
               title: const Text("Configuración"),
               onTap: () {
                 //futura pantalla
+                Navigator.pop(context);
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => const SettingsScreen(),
+                  ),
+                );
               },
             ),
 
