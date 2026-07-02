@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:myteleton/ui/screens/home_screen.dart';
+import 'package:myteleton/authgate.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:myteleton/firebase_options.dart';
 import 'package:myteleton/ui/theme/theme.dart';
 import 'package:myteleton/ui/theme/util.dart';
+import 'package:myteleton/ui/widgets/connectivity_banner.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,22 +17,20 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
-    TextTheme textTheme = createTextTheme(
-      context,
-      "Inter",
-      "ADLaM Display",
-    );
+    TextTheme textTheme = createTextTheme(context, "Inter", "ADLaM Display");
 
     MaterialTheme theme = MaterialTheme(textTheme);
 
     return MaterialApp(
-      title: 'MyTeleton',
+      title: 'MyVolunteer',
       debugShowCheckedModeBanner: false,
 
       theme: theme.light(),
 
-      home: const HomeScreen(),
+      home: const AuthGate(),
+      builder: (context, child) {
+        return ConnectivityBanner(child: child!);
+      },
     );
   }
 }
