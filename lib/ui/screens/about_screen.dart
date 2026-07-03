@@ -5,16 +5,12 @@ class AboutScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: Stack(
           fit: StackFit.expand,
-          children: [
-            Image.asset(
-              'assets/images/volu4.png', 
-              fit: BoxFit.cover
-            )
-          ],
+          children: [Image.asset('assets/images/volu4.png', fit: BoxFit.cover)],
         ),
         toolbarHeight: 80,
       ),
@@ -29,6 +25,7 @@ class AboutScreen extends StatelessWidget {
               'assets/images/MyVolunteerLogo.png',
               width: 130,
               height: 130,
+              color: colorScheme.primary,
               fit: BoxFit.cover,
             ),
 
@@ -36,20 +33,14 @@ class AboutScreen extends StatelessWidget {
 
             const Text(
               'MyVolunteer',
-              style: TextStyle(
-                fontSize: 30,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 8),
 
             Text(
               'Versión 0.4.0',
-              style: TextStyle(
-                fontSize: 16,
-                color: Colors.grey[600],
-              ),
+              style: TextStyle(fontSize: 16, color: Colors.grey[600]),
             ),
 
             const SizedBox(height: 30),
@@ -64,10 +55,7 @@ class AboutScreen extends StatelessWidget {
                 child: Text(
                   'MyVolunteer es una aplicación pensada para apoyar la organización de voluntarios, programas, actividades y asistencia para todos los voluntariados',
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 17,
-                    height: 1.4,
-                  ),
+                  style: TextStyle(fontSize: 17, height: 1.4),
                 ),
               ),
             ),
