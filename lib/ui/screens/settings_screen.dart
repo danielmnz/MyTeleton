@@ -241,21 +241,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _settingsCard(
             children: [
               ListTile(
-                leading: const Icon(Icons.info),
-                title: const Text('Acerca de la app'),
-                subtitle: const Text('Voluntariado Teletón'),
-                trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-                onTap: () {
-                  showAboutDialog(
-                    context: context,
-                    applicationName: 'Voluntariado Teletón',
-                    applicationVersion: '1.0.0',
-                    applicationLegalese: 'App de apoyo para voluntarios.',
-                  );
-                },
-              ),
-              _divider(),
-              ListTile(
                 leading: const Icon(Icons.logout, color: Colors.red),
                 title: const Text(
                   'Cerrar sesión',

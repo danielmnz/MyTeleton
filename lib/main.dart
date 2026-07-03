@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:myteleton/authgate.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:myteleton/firebase_options.dart';
+import 'package:myteleton/ui/screens/splash_screen.dart';
 import 'package:myteleton/ui/theme/theme.dart';
 import 'package:myteleton/ui/theme/util.dart';
 import 'package:myteleton/ui/widgets/connectivity_banner.dart';
@@ -27,7 +28,7 @@ class MyApp extends StatelessWidget {
 
       theme: theme.light(),
 
-      home: const AuthGate(),
+      home: const SplashScreen(),
       builder: (context, child) {
         return ConnectivityBanner(child: child!);
       },
