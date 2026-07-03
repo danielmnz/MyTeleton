@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:myteleton/ui/screens/about_screen.dart';
 import 'package:myteleton/ui/screens/activity_screen.dart';
 import 'package:myteleton/ui/screens/attendance_screen.dart';
 import 'package:myteleton/ui/screens/profile_screen.dart';
@@ -358,6 +359,12 @@ class _HomeScreenState extends State<HomeScreen> {
               title: const Text("Acerca de"),
               onTap: () {
                 //futura pantalla
+                Navigator.pop(context);
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => const AboutScreen(),
+                  ),
+                );
               },
             ),
           ],
