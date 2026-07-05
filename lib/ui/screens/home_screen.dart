@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
+// import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:myteleton/models/usuario_model.dart';
 import 'package:myteleton/core/services/usuario_service.dart';
@@ -10,6 +10,7 @@ import 'package:myteleton/ui/screens/crear_usuario_screen.dart';
 import 'package:myteleton/ui/screens/profile_screen.dart';
 import 'package:myteleton/ui/screens/programs_screen.dart';
 import 'package:myteleton/ui/screens/settings_screen.dart';
+import 'package:myteleton/ui/widgets/calendario_actividades.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -65,9 +66,9 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ],
         ),
-        toolbarHeight: 80, //tamaño de la barra
+        toolbarHeight: 80,
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -82,47 +83,6 @@ class _HomeScreenState extends State<HomeScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Expanded(
-                  child: Card(
-                    elevation: 6,
-                    color: Colors.orange,
-                    clipBehavior: Clip.hardEdge,
-                    child: InkWell(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const ProfileScreen(),
-                          ),
-                        );
-                      },
-                      child: Column(
-                        children: [
-                          Image.asset(
-                            'assets/images/volu1.png',
-                            width: 150,
-                            height: 150,
-                          ),
-                          SizedBox(height: 10),
-                          Center(
-                            child: Text(
-                              "Perfil",
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ),
-                          SizedBox(height: 10),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-
-                const SizedBox(width: 10),
-
                 Expanded(
                   child: Card(
                     elevation: 6,
@@ -141,8 +101,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         children: [
                           Image.asset(
                             'assets/images/equipo.jpg',
-                            //width: 200,
-                            //height: 150,
+                            width: 200,
+                            height: 150,
                             fit: BoxFit.cover,
                           ),
                           SizedBox(height: 10),
@@ -162,14 +122,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                 ),
-              ],
-            ),
 
-            const SizedBox(height: 10),
+                const SizedBox(width: 10),
 
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
                 Expanded(
                   child: Card(
                     elevation: 6,
@@ -208,9 +163,14 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                 ),
+              ],
+            ),
 
-                const SizedBox(width: 10),
+            const SizedBox(height: 10),
 
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
                 Expanded(
                   child: Card(
                     elevation: 6,
@@ -251,6 +211,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ],
             ),
+
+            const SizedBox(height: 20),
+
+            if (user != null) CalendarioActividades(uid: user.uid),
+
+            const SizedBox(height: 80),
           ],
         ),
       ),
@@ -266,14 +232,26 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Container(
-                    width: 90,
-                    height: 90,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(15),
-                      image: const DecorationImage(
-                        image: AssetImage('assets/images/volu3.png'),
-                        fit: BoxFit.cover,
+                  InkWell(
+                    borderRadius: BorderRadius.circular(15),
+                    onTap: () {
+                      Navigator.pop(context); // cierra el drawer
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const ProfileScreen(),
+                        ),
+                      );
+                    },
+                    child: Container(
+                      width: 90,
+                      height: 90,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(15),
+                        image: const DecorationImage(
+                          image: AssetImage('assets/images/volu3.png'),
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
                   ),
@@ -326,7 +304,6 @@ class _HomeScreenState extends State<HomeScreen> {
               },
             ),
 
-            //solo para jefe de gestion
             if (!_cargandoUsuario && esJefeGestion) ...[
               Divider(indent: 15, endIndent: 15),
               ListTile(

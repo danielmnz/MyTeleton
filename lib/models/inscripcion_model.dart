@@ -1,44 +1,44 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-enum Estado { inscrito, asistio, noAsistio, cancelado }
+enum EstadoInscripcion { inscrito, asistio, noAsistio, cancelado }
 
-extension EstadoExtension on Estado {
+extension EstadoInscripcionExtension on EstadoInscripcion {
   String get valor {
     switch (this) {
-      case Estado.inscrito:
+      case EstadoInscripcion.inscrito:
         return 'inscrito';
-      case Estado.asistio:
+      case EstadoInscripcion.asistio:
         return 'asistio';
-      case Estado.noAsistio:
+      case EstadoInscripcion.noAsistio:
         return 'noAsistio';
-      case Estado.cancelado:
+      case EstadoInscripcion.cancelado:
         return 'cancelado';
     }
   }
 
-  static Estado desdeTexto(String texto) {
+  static EstadoInscripcion desdeTexto(String texto) {
     switch (texto) {
       case 'asistio':
-        return Estado.asistio;
+        return EstadoInscripcion.asistio;
       case 'noAsistio':
-        return Estado.noAsistio;
+        return EstadoInscripcion.noAsistio;
       case 'cancelado':
-        return Estado.cancelado;
+        return EstadoInscripcion.cancelado;
       default:
-        return Estado.inscrito;
+        return EstadoInscripcion.inscrito;
     }
   }
 }
 
 class InscripcionModel {
   String idVoluntario;
-  Estado estado;
+  EstadoInscripcion estado;
   DateTime? fechaInscrito;
   DateTime? fechaMarcado;
 
   InscripcionModel({
     required this.idVoluntario,
-    this.estado = Estado.inscrito,
+    this.estado = EstadoInscripcion.inscrito,
     this.fechaInscrito,
     this.fechaMarcado,
   });
@@ -47,7 +47,9 @@ class InscripcionModel {
     final data = doc.data() as Map<String, dynamic>;
     return InscripcionModel(
       idVoluntario: doc.id,
-      estado: EstadoExtension.desdeTexto(data['estado'] ?? 'inscrito'),
+      estado: EstadoInscripcionExtension.desdeTexto(
+        data['estado'] ?? 'inscrito',
+      ),
       fechaInscrito: (data['fechaInscrito'] as Timestamp?)?.toDate(),
       fechaMarcado: (data['fechaMarcado'] as Timestamp?)?.toDate(),
     );
@@ -66,7 +68,10 @@ class InscripcionModel {
     };
   }
 
-  InscripcionModel copyWith({Estado? estado, DateTime? fechaMarcado}) {
+  InscripcionModel copyWith({
+    EstadoInscripcion? estado,
+    DateTime? fechaMarcado,
+  }) {
     return InscripcionModel(
       idVoluntario: idVoluntario,
       estado: estado ?? this.estado,
