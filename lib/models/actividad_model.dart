@@ -1,27 +1,27 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-enum Estado { activa, cancelada, finalizada }
+enum EstadoActividad { activa, cancelada, finalizada }
 
-extension EstadoExtension on Estado {
+extension EstadoActividadExtension on EstadoActividad {
   String get valor {
     switch (this) {
-      case Estado.activa:
+      case EstadoActividad.activa:
         return 'activa';
-      case Estado.cancelada:
+      case EstadoActividad.cancelada:
         return 'cancelada';
-      case Estado.finalizada:
+      case EstadoActividad.finalizada:
         return 'finalizada';
     }
   }
 
-  static Estado desdeTexto(String texto) {
+  static EstadoActividad desdeTexto(String texto) {
     switch (texto) {
       case 'cancelada':
-        return Estado.cancelada;
+        return EstadoActividad.cancelada;
       case 'finalizada':
-        return Estado.finalizada;
+        return EstadoActividad.finalizada;
       default:
-        return Estado.activa;
+        return EstadoActividad.activa;
     }
   }
 }
@@ -34,8 +34,9 @@ class ActividadModel {
   DateTime? fecha;
   String ubicacion;
   int cupoMaximo;
+  int inscritosActuales;
   String creadoPor;
-  Estado estado;
+  EstadoActividad estado;
 
   ActividadModel({
     required this.id,
@@ -45,8 +46,9 @@ class ActividadModel {
     this.fecha,
     this.ubicacion = '',
     this.cupoMaximo = 0,
+    this.inscritosActuales = 0,
     required this.creadoPor,
-    this.estado = Estado.activa,
+    this.estado = EstadoActividad.activa,
   });
 
   factory ActividadModel.fromFirestore(DocumentSnapshot doc) {
@@ -59,8 +61,9 @@ class ActividadModel {
       fecha: (data['fecha'] as Timestamp?)?.toDate(),
       ubicacion: data['ubicacion'] ?? '',
       cupoMaximo: data['cupoMaximo'] ?? 0,
+      inscritosActuales: data['inscritosActuales'] ?? 0,
       creadoPor: data['creadoPor'] ?? '',
-      estado: EstadoExtension.desdeTexto(data['estado'] ?? 'activa'),
+      estado: EstadoActividadExtension.desdeTexto(data['estado'] ?? 'activa'),
     );
   }
 
@@ -72,12 +75,14 @@ class ActividadModel {
       'fecha': fecha != null ? Timestamp.fromDate(fecha!) : null,
       'ubicacion': ubicacion,
       'cupoMaximo': cupoMaximo,
+      'inscritosActuales': inscritosActuales,
       'creadoPor': creadoPor,
       'estado': estado.valor,
     };
   }
 
-  bool tieneCupo(int actuales) => actuales < cupoMaximo;
+  bool get cupoDisponible => inscritosActuales < cupoMaximo;
+  int get cuposDisponibles => cupoMaximo - inscritosActuales;
 
   ActividadModel copyWith({
     String? nombre,
@@ -85,16 +90,18 @@ class ActividadModel {
     DateTime? fecha,
     String? ubicacion,
     int? cupoMaximo,
-    Estado? estado,
+    int? inscritosActuales,
+    EstadoActividad? estado,
   }) {
     return ActividadModel(
       id: id,
       idPrograma: idPrograma,
       nombre: nombre ?? this.nombre,
       descripcion: descripcion ?? this.descripcion,
-      fecha: fecha ?? fecha,
+      fecha: fecha ?? this.fecha,
       ubicacion: ubicacion ?? this.ubicacion,
       cupoMaximo: cupoMaximo ?? this.cupoMaximo,
+      inscritosActuales: inscritosActuales ?? this.inscritosActuales,
       creadoPor: creadoPor,
       estado: estado ?? this.estado,
     );

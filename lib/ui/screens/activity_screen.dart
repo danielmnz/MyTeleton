@@ -1,36 +1,245 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:myteleton/models/actividad_model.dart';
+import 'package:myteleton/models/inscripcion_model.dart';
+import 'package:myteleton/models/usuario_model.dart';
+import 'package:myteleton/core/services/actividad_service.dart';
+import 'package:myteleton/core/services/usuario_service.dart';
+import 'package:myteleton/ui/screens/crear_actividad_screen.dart';
 
-class ActivityScreen extends StatelessWidget {
+class ActivityScreen extends StatefulWidget {
   const ActivityScreen({super.key});
 
   @override
+  State<ActivityScreen> createState() => _ActivityScreenState();
+}
+
+class _ActivityScreenState extends State<ActivityScreen> {
+  final _actividadService = ActividadService();
+  final _usuarioService = UsuarioService();
+
+  UsuarioModel? _usuarioActual;
+  bool _cargandoUsuario = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _cargarUsuarioActual();
+  }
+
+  Future<void> _cargarUsuarioActual() async {
+    final usuario = await _usuarioService.obtenerUsuarioActual();
+    if (!mounted) return;
+    setState(() {
+      _usuarioActual = usuario;
+      _cargandoUsuario = false;
+    });
+  }
+
+  String _formatearFecha(DateTime? fecha) {
+    if (fecha == null) return 'Sin fecha';
+    final dia = fecha.day.toString().padLeft(2, '0');
+    final mes = fecha.month.toString().padLeft(2, '0');
+    final hora = fecha.hour.toString().padLeft(2, '0');
+    final minuto = fecha.minute.toString().padLeft(2, '0');
+    return '$dia/$mes/${fecha.year} - $hora:$minuto';
+  }
+
+  void _mostrarMensaje(String mensaje) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(mensaje)));
+  }
+
+  Future<void> _inscribirse(String actividadId, String uid) async {
+    try {
+      await _actividadService.inscribirse(actividadId, uid);
+      _mostrarMensaje('¡Te inscribiste correctamente!');
+    } catch (e) {
+      _mostrarMensaje(e.toString().replaceFirst('Exception: ', ''));
+    }
+  }
+
+  Future<void> _cancelarInscripcion(String actividadId, String uid) async {
+    try {
+      await _actividadService.cancelarInscripcion(actividadId, uid);
+      _mostrarMensaje('Inscripción cancelada.');
+    } catch (e) {
+      _mostrarMensaje('No se pudo cancelar la inscripción.');
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    final esJefeGestion = _usuarioActual?.esJefeDeGestion ?? false;
+
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: Stack(
           fit: StackFit.expand,
-          children: [
-            Image.asset(
-              'assets/images/volu4.png',
-              fit: BoxFit.cover,
-            ),
-          ],
+          children: [Image.asset('assets/images/volu4.png', fit: BoxFit.cover)],
         ),
         toolbarHeight: 80,
       ),
-      body: Padding(
-        padding: EdgeInsets.all(16.0),
+      floatingActionButton: (!_cargandoUsuario && esJefeGestion)
+          ? FloatingActionButton.extended(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const CrearActividadScreen(),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.add),
+              label: const Text('Nueva actividad'),
+            )
+          : null,
+      body: StreamBuilder<List<ActividadModel>>(
+        stream: _actividadService.obtenerActividadesActivas(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          }
+
+          if (snapshot.hasError) {
+            return Center(child: Text('Ocurrió un error: ${snapshot.error}'));
+          }
+
+          final actividades = snapshot.data ?? [];
+
+          if (actividades.isEmpty) {
+            return const Center(
+              child: Padding(
+                padding: EdgeInsets.all(24),
+                child: Text(
+                  'No hay actividades disponibles por el momento.',
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            );
+          }
+
+          return ListView.builder(
+            padding: const EdgeInsets.all(16),
+            itemCount: actividades.length,
+            itemBuilder: (context, index) {
+              final actividad = actividades[index];
+              return _ActividadCard(
+                actividad: actividad,
+                uid: uid,
+                actividadService: _actividadService,
+                formatearFecha: _formatearFecha,
+                onInscribirse: uid == null
+                    ? null
+                    : () => _inscribirse(actividad.id, uid),
+                onCancelar: uid == null
+                    ? null
+                    : () => _cancelarInscripcion(actividad.id, uid),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _ActividadCard extends StatelessWidget {
+  final ActividadModel actividad;
+  final String? uid;
+  final ActividadService actividadService;
+  final String Function(DateTime?) formatearFecha;
+  final VoidCallback? onInscribirse;
+  final VoidCallback? onCancelar;
+
+  const _ActividadCard({
+    required this.actividad,
+    required this.uid,
+    required this.actividadService,
+    required this.formatearFecha,
+    required this.onInscribirse,
+    required this.onCancelar,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      elevation: 4,
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "Actividades",
+              actividad.nombre,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 6),
+            if (actividad.descripcion.isNotEmpty) ...[
+              Text(actividad.descripcion),
+              const SizedBox(height: 6),
+            ],
+            Row(
+              children: [
+                const Icon(Icons.calendar_today, size: 16),
+                const SizedBox(width: 6),
+                Text(formatearFecha(actividad.fecha)),
+              ],
+            ),
+            if (actividad.ubicacion.isNotEmpty) ...[
+              const SizedBox(height: 4),
+              Row(
+                children: [
+                  const Icon(Icons.location_on, size: 16),
+                  const SizedBox(width: 6),
+                  Expanded(child: Text(actividad.ubicacion)),
+                ],
+              ),
+            ],
+            const SizedBox(height: 4),
+            Text(
+              'Cupos: ${actividad.inscritosActuales}/${actividad.cupoMaximo}',
               style: TextStyle(
-                color: Colors.black,
-                fontSize: 30,
-                fontWeight: FontWeight.bold,
+                color: actividad.cupoDisponible
+                    ? Colors.green[700]
+                    : Colors.red,
+                fontWeight: FontWeight.w600,
               ),
             ),
+            const SizedBox(height: 12),
+            if (uid != null)
+              StreamBuilder<InscripcionModel?>(
+                stream: actividadService.obtenerInscripcion(actividad.id, uid!),
+                builder: (context, snapshot) {
+                  final inscripcion = snapshot.data;
+                  final estaInscrito =
+                      inscripcion != null &&
+                      inscripcion.estado != EstadoInscripcion.cancelado;
+
+                  if (estaInscrito) {
+                    return SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton(
+                        onPressed: onCancelar,
+                        child: const Text('Cancelar inscripción'),
+                      ),
+                    );
+                  }
+
+                  final hayCupo = actividad.cupoDisponible;
+                  return SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: hayCupo ? onInscribirse : null,
+                      child: Text(hayCupo ? 'Inscribirme' : 'Sin cupo'),
+                    ),
+                  );
+                },
+              ),
           ],
         ),
       ),
