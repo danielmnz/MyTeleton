@@ -5,6 +5,7 @@ import 'package:myteleton/models/inscripcion_model.dart';
 import 'package:myteleton/models/usuario_model.dart';
 import 'package:myteleton/core/services/actividad_service.dart';
 import 'package:myteleton/core/services/usuario_service.dart';
+import 'package:myteleton/l10n/app_localizations.dart';
 import 'package:myteleton/ui/screens/crear_actividad_screen.dart';
 
 class ActivityScreen extends StatefulWidget {
@@ -37,7 +38,8 @@ class _ActivityScreenState extends State<ActivityScreen> {
   }
 
   String _formatearFecha(DateTime? fecha) {
-    if (fecha == null) return 'Sin fecha';
+    final l10n = AppLocalizations.of(context)!;
+    if (fecha == null) return l10n.noDateLabel;
     final dia = fecha.day.toString().padLeft(2, '0');
     final mes = fecha.month.toString().padLeft(2, '0');
     final hora = fecha.hour.toString().padLeft(2, '0');
@@ -53,40 +55,41 @@ class _ActivityScreenState extends State<ActivityScreen> {
   }
 
   Future<void> _inscribirse(String actividadId, String uid) async {
+    final l10n = AppLocalizations.of(context)!;
     try {
       await _actividadService.inscribirse(actividadId, uid);
-      _mostrarMensaje('¡Te inscribiste correctamente!');
+      _mostrarMensaje(l10n.enrolledSuccessMessage);
     } catch (e) {
       _mostrarMensaje(e.toString().replaceFirst('Exception: ', ''));
     }
   }
 
   Future<void> _cancelarInscripcion(String actividadId, String uid) async {
+    final l10n = AppLocalizations.of(context)!;
     try {
       await _actividadService.cancelarInscripcion(actividadId, uid);
-      _mostrarMensaje('Inscripción cancelada.');
+      _mostrarMensaje(l10n.enrollmentCancelledMessage);
     } catch (e) {
-      _mostrarMensaje('No se pudo cancelar la inscripción.');
+      _mostrarMensaje(l10n.errorCancelEnrollment);
     }
   }
 
   Future<void> _confirmarEliminar(String actividadId, String nombre) async {
+    final l10n = AppLocalizations.of(context)!;
     final confirmar = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Eliminar actividad'),
-        content: Text(
-          '¿Seguro que quieres eliminar "$nombre"? Esta acción no se puede deshacer.',
-        ),
+        title: Text(l10n.deleteActivityTitle),
+        content: Text(l10n.deleteActivityContent(nombre)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancelar'),
+            child: Text(l10n.cancelButton),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
             style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: const Text('Eliminar'),
+            child: Text(l10n.deleteButton),
           ),
         ],
       ),
@@ -96,14 +99,15 @@ class _ActivityScreenState extends State<ActivityScreen> {
 
     try {
       await _actividadService.eliminarActividad(actividadId);
-      _mostrarMensaje('Actividad eliminada.');
+      _mostrarMensaje(l10n.activityDeletedMessage);
     } catch (e) {
-      _mostrarMensaje('No se pudo eliminar la actividad.');
+      _mostrarMensaje(l10n.errorDeleteActivity);
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final uid = FirebaseAuth.instance.currentUser?.uid;
     final esJefeGestion = _usuarioActual?.esJefeDeGestion ?? false;
 
@@ -126,7 +130,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
                 );
               },
               icon: const Icon(Icons.add),
-              label: const Text('Nueva actividad'),
+              label: Text(l10n.newActivityButton),
             )
           : null,
       body: StreamBuilder<List<ActividadModel>>(
@@ -137,17 +141,19 @@ class _ActivityScreenState extends State<ActivityScreen> {
           }
 
           if (snapshot.hasError) {
-            return Center(child: Text('Ocurrió un error: ${snapshot.error}'));
+            return Center(
+              child: Text(l10n.errorOccurred(snapshot.error.toString())),
+            );
           }
 
           final actividades = snapshot.data ?? [];
 
           if (actividades.isEmpty) {
-            return const Center(
+            return Center(
               child: Padding(
-                padding: EdgeInsets.all(24),
+                padding: const EdgeInsets.all(24),
                 child: Text(
-                  'No hay actividades disponibles por el momento.',
+                  l10n.noActivitiesAvailable,
                   textAlign: TextAlign.center,
                 ),
               ),
@@ -205,6 +211,8 @@ class _ActividadCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Card(
       elevation: 4,
       margin: const EdgeInsets.only(bottom: 12),
@@ -228,7 +236,7 @@ class _ActividadCard extends StatelessWidget {
                 if (esJefeGestion)
                   IconButton(
                     icon: const Icon(Icons.delete_outline, color: Colors.red),
-                    tooltip: 'Eliminar actividad',
+                    tooltip: l10n.deleteActivityTitle,
                     onPressed: onEliminar,
                   ),
               ],
@@ -257,7 +265,10 @@ class _ActividadCard extends StatelessWidget {
             ],
             const SizedBox(height: 4),
             Text(
-              'Cupos: ${actividad.inscritosActuales}/${actividad.cupoMaximo}',
+              l10n.slotsLabel(
+                actividad.inscritosActuales,
+                actividad.cupoMaximo,
+              ),
               style: TextStyle(
                 color: actividad.cupoDisponible
                     ? Colors.green[700]
@@ -280,7 +291,7 @@ class _ActividadCard extends StatelessWidget {
                       width: double.infinity,
                       child: OutlinedButton(
                         onPressed: onCancelar,
-                        child: const Text('Cancelar inscripción'),
+                        child: Text(l10n.cancelEnrollmentButton),
                       ),
                     );
                   }
@@ -290,7 +301,9 @@ class _ActividadCard extends StatelessWidget {
                     width: double.infinity,
                     child: ElevatedButton(
                       onPressed: hayCupo ? onInscribirse : null,
-                      child: Text(hayCupo ? 'Inscribirme' : 'Sin cupo'),
+                      child: Text(
+                        hayCupo ? l10n.enrollButton : l10n.noSlotsButton,
+                      ),
                     ),
                   );
                 },

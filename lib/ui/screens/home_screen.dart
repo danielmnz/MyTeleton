@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:myteleton/models/usuario_model.dart';
 import 'package:myteleton/core/services/usuario_service.dart';
+import 'package:myteleton/l10n/app_localizations.dart';
 import 'package:myteleton/ui/screens/about_screen.dart';
 import 'package:myteleton/ui/screens/activity_screen.dart';
 import 'package:myteleton/ui/screens/attendance_screen.dart';
@@ -45,6 +46,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final user = FirebaseAuth.instance.currentUser;
     final esJefeGestion = _usuarioActual?.esJefeDeGestion ?? false;
 
@@ -61,7 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             SizedBox(width: 10),
             Text(
-              "MyVolunteer",
+              l10n.appTitle,
               style: TextStyle(color: Colors.white, fontSize: 30),
             ),
           ],
@@ -74,7 +76,7 @@ class _HomeScreenState extends State<HomeScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "Bienvenid@ voluntari@ :)",
+              l10n.welcomeVolunteer,
               style: TextStyle(fontSize: 20, color: Colors.black),
             ),
 
@@ -108,7 +110,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           SizedBox(height: 10),
                           Center(
                             child: Text(
-                              "Programas",
+                              l10n.programs,
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
@@ -149,7 +151,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           SizedBox(height: 10),
                           Center(
                             child: Text(
-                              "Actividades",
+                              l10n.activities,
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
@@ -195,7 +197,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           SizedBox(height: 10),
                           Center(
                             child: Text(
-                              "Funcion pendiente",
+                              l10n.pendingFeature,
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
@@ -257,7 +259,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
 
                   Text(
-                    _usuarioActual?.nombre ?? user?.email ?? "nombre_usuario",
+                    _usuarioActual?.nombre ??
+                        user?.email ??
+                        l10n.defaultUserName,
                     style: TextStyle(color: Colors.white, fontSize: 20),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -268,7 +272,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
             ListTile(
               leading: const Icon(Icons.notifications),
-              title: const Text("Notificaciones"),
+              title: Text(l10n.notifications),
               onTap: () {
                 //futura pantalla
               },
@@ -278,7 +282,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
             ListTile(
               leading: const Icon(Icons.settings),
-              title: const Text("Configuración"),
+              title: Text(l10n.settings),
               onTap: () {
                 //futura pantalla
                 Navigator.pop(context);
@@ -294,7 +298,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
             ListTile(
               leading: const Icon(Icons.info),
-              title: const Text("Acerca de"),
+              title: Text(l10n.about),
               onTap: () {
                 //futura pantalla
                 Navigator.pop(context);
@@ -308,7 +312,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Divider(indent: 15, endIndent: 15),
               ListTile(
                 leading: const Icon(Icons.person_add_alt_1),
-                title: const Text("Crear usuario"),
+                title: Text(l10n.createUser),
                 onTap: () {
                   Navigator.push(
                     context,
@@ -324,7 +328,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
             ListTile(
               leading: const Icon(Icons.logout),
-              title: const Text("Cerrar sesión"),
+              title: Text(l10n.logout),
               onTap: _cerrarSesion,
             ),
           ],

@@ -1,0 +1,102 @@
+{
+  "@@locale": "es",
+  "appTitle": "MyVolunteer",
+  "welcomeVolunteer": "Bienvenid@ voluntari@",
+  "programs": "Programas",
+  "activities": "Actividades",
+  "settings": "Configuración",
+  "logout": "Cerrar sesión",
+  "login": "Iniciar sesión",
+  "email": "Correo electrónico",
+  "password": "Contraseña",
+  "enter": "Entrar",
+  "loginTitle": "Iniciar sesión",
+  "emailLabel": "Correo electrónico",
+  "passwordLabel": "Contraseña",
+  "enterButton": "Entrar",
+  "noAccountHint": "¿No tienes cuenta? Pídele a tu jefe de gestión que la cree por ti.",
+  "errorEnterEmail": "Ingresa tu correo",
+  "errorInvalidEmail": "Correo no válido",
+  "errorEnterPassword": "Ingresa tu contraseña",
+  "errorMinPassword": "Mínimo 6 caracteres",
+  "errorUserNotFound": "No existe una cuenta con ese correo.",
+  "errorWrongPassword": "Correo o contraseña incorrectos.",
+  "errorUserDisabled": "Esta cuenta ha sido deshabilitada.",
+  "errorUnexpected": "Ocurrió un error inesperado. Intenta de nuevo.",
+"notifications": "Notificaciones",
+"about": "Acerca de",
+"createUser": "Crear usuario",
+"defaultUserName": "nombre_usuario",
+"accountSection": "Cuenta",
+"nameLabel": "Nombre",
+"changeNameTitle": "Cambiar nombre",
+"roleLabel": "Rol",
+"roleJefeGestion": "Jefe de gestión",
+"roleCoordinador": "Coordinador",
+"roleVoluntario": "Voluntario",
+"preferencesSection": "Preferencias",
+"notificationsEnabledLabel": "Activadas",
+"notificationsDisabledLabel": "Desactivadas",
+"languageLabel": "Idioma",
+"selectLanguageTitle": "Selecciona un idioma",
+"appSection": "Aplicación",
+"cancelButton": "Cancelar",
+"saveButton": "Guardar",
+"logoutConfirmTitle": "Cerrar sesión",
+"logoutConfirmContent": "¿Seguro que quieres cerrar sesión?",
+"retryButton": "Reintentar",
+"errorLoadProfile": "No se pudo cargar tu información. Intenta de nuevo.",
+"profileNotFound": "No se encontró tu perfil en la base de datos.",
+"nameUpdatedMessage": "Nombre actualizado.",
+"connectionSlowMessage": "La conexión está tardando más de lo normal. Verifica tu internet e intenta de nuevo.",
+"errorUpdateNameMessage": "No se pudo actualizar el nombre.",
+"newActivityButton": "Nueva actividad",
+"noDateLabel": "Sin fecha",
+"enrolledSuccessMessage": "¡Te inscribiste correctamente!",
+"enrollmentCancelledMessage": "Inscripción cancelada.",
+"errorCancelEnrollment": "No se pudo cancelar la inscripción.",
+"deleteActivityTitle": "Eliminar actividad",
+"deleteActivityContent": "¿Seguro que quieres eliminar \"{nombre}\"? Esta acción no se puede deshacer.",
+"@deleteActivityContent": {
+  "placeholders": {
+    "nombre": {
+      "type": "String"
+    }
+  }
+},
+"deleteButton": "Eliminar",
+"activityDeletedMessage": "Actividad eliminada.",
+"errorDeleteActivity": "No se pudo eliminar la actividad.",
+"errorOccurred": "Ocurrió un error: {error}",
+"@errorOccurred": {
+  "placeholders": {
+    "error": {
+      "type": "String"
+    }
+  }
+},
+"noActivitiesAvailable": "No hay actividades disponibles por el momento.",
+"slotsLabel": "Cupos: {current}/{max}",
+"@slotsLabel": {
+  "placeholders": {
+    "current": {
+      "type": "int"
+    },
+    "max": {
+      "type": "int"
+    }
+  }
+},
+"cancelEnrollmentButton": "Cancelar inscripción",
+"enrollButton": "Inscribirme",
+"noSlotsButton": "Sin cupo",
+  "errorGeneric": "Error: {code}",
+  "pendingFeature": "Función pendiente",
+  "@errorGeneric": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  }
+}

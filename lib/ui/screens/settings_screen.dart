@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:myteleton/models/usuario_model.dart';
 import 'package:myteleton/core/services/usuario_service.dart';
+import 'package:myteleton/core/locale_controller.dart';
+import 'package:myteleton/l10n/app_localizations.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -42,7 +44,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _errorMessage = 'No se pudo cargar tu información. Intenta de nuevo.';
+        _errorMessage = AppLocalizations.of(context)!.errorLoadProfile;
         _isLoading = false;
       });
     }
@@ -55,20 +57,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
     ).showSnackBar(SnackBar(content: Text(mensaje)));
   }
 
-  String _nombreRol(RolUsuario rol) {
+  String _nombreRol(AppLocalizations l10n, RolUsuario rol) {
     switch (rol) {
       case RolUsuario.jefeGestion:
-        return 'Jefe de gestión';
+        return l10n.roleJefeGestion;
       case RolUsuario.coordinador:
-        return 'Coordinador';
+        return l10n.roleCoordinador;
       case RolUsuario.voluntario:
-        return 'Voluntario';
+        return l10n.roleVoluntario;
     }
   }
 
   Future<void> _guardarNombre(String nuevoNombre) async {
     final usuario = _usuario;
     if (usuario == null) return;
+
+    final l10n = AppLocalizations.of(context)!;
 
     setState(() => _guardando = true);
     try {
@@ -84,13 +88,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
       setState(() {
         _usuario = usuario.copyWith(nombre: nuevoNombre);
       });
-      _mostrarMensaje('Nombre actualizado.');
+      _mostrarMensaje(l10n.nameUpdatedMessage);
     } catch (e) {
       final esTimeout = e.toString().contains('timeout');
       _mostrarMensaje(
-        esTimeout
-            ? 'La conexión está tardando más de lo normal. Verifica tu internet e intenta de nuevo.'
-            : 'No se pudo actualizar el nombre.',
+        esTimeout ? l10n.connectionSlowMessage : l10n.errorUpdateNameMessage,
       );
     } finally {
       if (mounted) setState(() => _guardando = false);
@@ -103,6 +105,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     required Future<void> Function(String) onSave,
     TextInputType keyboardType = TextInputType.text,
   }) {
+    final l10n = AppLocalizations.of(context)!;
     final TextEditingController controller = TextEditingController(
       text: initialValue,
     );
@@ -123,7 +126,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 FocusScope.of(context).unfocus();
                 Navigator.pop(context);
               },
-              child: const Text('Cancelar'),
+              child: Text(l10n.cancelButton),
             ),
             ElevatedButton(
               onPressed: () {
@@ -133,7 +136,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 FocusScope.of(context).unfocus();
                 Navigator.pop(context, value);
               },
-              child: const Text('Guardar'),
+              child: Text(l10n.saveButton),
             ),
           ],
         );
@@ -152,20 +155,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _cerrarSesion() async {
+    final l10n = AppLocalizations.of(context)!;
     final confirmar = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Cerrar sesión'),
-        content: const Text('¿Seguro que quieres cerrar sesión?'),
+        title: Text(l10n.logoutConfirmTitle),
+        content: Text(l10n.logoutConfirmContent),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancelar'),
+            child: Text(l10n.cancelButton),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
             style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: const Text('Cerrar sesión'),
+            child: Text(l10n.logoutConfirmTitle),
           ),
         ],
       ),
@@ -205,6 +209,73 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return const Divider(height: 1, indent: 16, endIndent: 16);
   }
 
+  // ---- Selector de idioma ----
+
+  String _nombreIdioma(Locale locale) {
+    switch (locale.languageCode) {
+      case 'en':
+        return 'English';
+      default:
+        return 'Español';
+    }
+  }
+
+  void _mostrarSelectorIdioma() {
+    final l10n = AppLocalizations.of(context)!;
+    showModalBottomSheet(
+      context: context,
+      builder: (context) {
+        return ValueListenableBuilder<Locale>(
+          valueListenable: localeController,
+          builder: (context, localeActual, _) {
+            return SafeArea(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      l10n.selectLanguageTitle,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  RadioListTile<Locale>(
+                    title: const Text('Español'),
+                    value: const Locale('es'),
+                    // ignore: deprecated_member_use
+                    groupValue: localeActual,
+                    // ignore: deprecated_member_use
+                    onChanged: (nuevoLocale) {
+                      if (nuevoLocale == null) return;
+                      localeController.cambiarIdioma(nuevoLocale);
+                      Navigator.pop(context);
+                    },
+                  ),
+                  RadioListTile<Locale>(
+                    title: const Text('English'),
+                    value: const Locale('en'),
+                    // ignore: deprecated_member_use
+                    groupValue: localeActual,
+                    // ignore: deprecated_member_use
+                    onChanged: (nuevoLocale) {
+                      if (nuevoLocale == null) return;
+                      localeController.cambiarIdioma(nuevoLocale);
+                      Navigator.pop(context);
+                    },
+                  ),
+                  const SizedBox(height: 8),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -221,6 +292,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Widget _buildBody() {
+    final l10n = AppLocalizations.of(context)!;
+
     if (_isLoading) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -236,7 +309,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 const SizedBox(height: 12),
                 ElevatedButton(
                   onPressed: _cargarUsuario,
-                  child: const Text('Reintentar'),
+                  child: Text(l10n.retryButton),
                 ),
               ],
             ),
@@ -247,9 +320,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
     if (_usuario == null) {
       return ListView(
-        children: const [
-          SizedBox(height: 100),
-          Center(child: Text('No se encontró tu perfil en la base de datos.')),
+        children: [
+          const SizedBox(height: 100),
+          Center(child: Text(l10n.profileNotFound)),
         ],
       );
     }
@@ -260,20 +333,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.all(16),
       children: [
-        const Text(
-          "Configuración",
-          style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+        Text(
+          l10n.settings,
+          style: const TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
         ),
 
         const SizedBox(height: 20),
 
-        _sectionTitle('Cuenta'),
+        _sectionTitle(l10n.accountSection),
 
         _settingsCard(
           children: [
             ListTile(
               leading: const Icon(Icons.badge),
-              title: const Text('Nombre'),
+              title: Text(l10n.nameLabel),
               subtitle: Text(usuario.nombre),
               trailing: _guardando
                   ? const SizedBox(
@@ -286,7 +359,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ? null
                   : () {
                       _showEditDialog(
-                        title: 'Cambiar nombre',
+                        title: l10n.changeNameTitle,
                         initialValue: usuario.nombre,
                         onSave: _guardarNombre,
                       );
@@ -295,45 +368,60 @@ class _SettingsScreenState extends State<SettingsScreen> {
             _divider(),
             ListTile(
               leading: const Icon(Icons.email),
-              title: const Text('Correo'),
+              title: Text(l10n.emailLabel),
               subtitle: Text(usuario.email),
             ),
             _divider(),
             ListTile(
               leading: const Icon(Icons.volunteer_activism),
-              title: const Text('Rol'),
-              subtitle: Text(_nombreRol(usuario.rol)),
+              title: Text(l10n.roleLabel),
+              subtitle: Text(_nombreRol(l10n, usuario.rol)),
             ),
           ],
         ),
 
-        _sectionTitle('Preferencias'),
+        _sectionTitle(l10n.preferencesSection),
 
         _settingsCard(
           children: [
             SwitchListTile(
               secondary: const Icon(Icons.notifications),
-              title: const Text('Notificaciones'),
+              title: Text(l10n.notifications),
               subtitle: Text(
-                _notificationsEnabled ? 'Activadas' : 'Desactivadas',
+                _notificationsEnabled
+                    ? l10n.notificationsEnabledLabel
+                    : l10n.notificationsDisabledLabel,
               ),
               value: _notificationsEnabled,
               onChanged: (value) {
                 setState(() => _notificationsEnabled = value);
               },
             ),
+            _divider(),
+            ValueListenableBuilder<Locale>(
+              valueListenable: localeController,
+              builder: (context, localeActual, _) {
+                return ListTile(
+                  leading: const Icon(Icons.language),
+                  title: Text(l10n.languageLabel),
+                  subtitle: Text(_nombreIdioma(localeActual)),
+                  trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+                  onTap: _mostrarSelectorIdioma,
+                );
+              },
+            ),
           ],
         ),
 
-        _sectionTitle('Aplicación'),
+        _sectionTitle(l10n.appSection),
 
         _settingsCard(
           children: [
             ListTile(
               leading: const Icon(Icons.logout, color: Colors.red),
-              title: const Text(
-                'Cerrar sesión',
-                style: TextStyle(color: Colors.red),
+              title: Text(
+                l10n.logout,
+                style: const TextStyle(color: Colors.red),
               ),
               onTap: _cerrarSesion,
             ),

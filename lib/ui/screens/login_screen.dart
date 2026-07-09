@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:myteleton/l10n/app_localizations.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -26,6 +27,8 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
 
+    final l10n = AppLocalizations.of(context)!;
+
     setState(() {
       _isLoading = true;
       _errorMessage = null;
@@ -39,11 +42,11 @@ class _LoginScreenState extends State<LoginScreen> {
       // El AuthGate detecta la sesión y navega automáticamente al home.
     } on FirebaseAuthException catch (e) {
       setState(() {
-        _errorMessage = _traducirError(e.code);
+        _errorMessage = _traducirError(l10n, e.code);
       });
     } catch (e) {
       setState(() {
-        _errorMessage = 'Ocurrió un error inesperado. Intenta de nuevo.';
+        _errorMessage = l10n.errorUnexpected;
       });
     } finally {
       if (mounted) {
@@ -54,25 +57,26 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
-  String _traducirError(String code) {
+  String _traducirError(AppLocalizations l10n, String code) {
     switch (code) {
       case 'user-not-found':
-        return 'No existe una cuenta con ese correo.';
+        return l10n.errorUserNotFound;
       case 'wrong-password':
       case 'invalid-credential':
-        return 'Correo o contraseña incorrectos.';
+        return l10n.errorWrongPassword;
       case 'invalid-email':
-        return 'El correo no es válido.';
+        return l10n.errorInvalidEmail;
       case 'user-disabled':
-        return 'Esta cuenta ha sido deshabilitada.';
+        return l10n.errorUserDisabled;
       default:
-        return 'Error: $code';
+        return l10n.errorGeneric(code);
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: colorScheme.surface,
@@ -95,7 +99,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   SizedBox(width: 10),
                   Text(
-                    "MyVolunteer",
+                    l10n.appTitle,
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       color: colorScheme.primary,
                     ),
@@ -104,7 +108,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: 16),
 
                   Text(
-                    'Iniciar sesión',
+                    l10n.loginTitle,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 26,
@@ -117,17 +121,17 @@ class _LoginScreenState extends State<LoginScreen> {
                   TextFormField(
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
-                    decoration: const InputDecoration(
-                      labelText: 'Correo electrónico',
-                      prefixIcon: Icon(Icons.email_outlined),
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: l10n.emailLabel,
+                      prefixIcon: const Icon(Icons.email_outlined),
+                      border: const OutlineInputBorder(),
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'Ingresa tu correo';
+                        return l10n.errorEnterEmail;
                       }
                       if (!value.contains('@')) {
-                        return 'Correo no válido';
+                        return l10n.errorInvalidEmail;
                       }
                       return null;
                     },
@@ -137,17 +141,17 @@ class _LoginScreenState extends State<LoginScreen> {
                   TextFormField(
                     controller: _passwordController,
                     obscureText: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Contraseña',
-                      prefixIcon: Icon(Icons.lock_outline),
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: l10n.passwordLabel,
+                      prefixIcon: const Icon(Icons.lock_outline),
+                      border: const OutlineInputBorder(),
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Ingresa tu contraseña';
+                        return l10n.errorEnterPassword;
                       }
                       if (value.length < 6) {
-                        return 'Mínimo 6 caracteres';
+                        return l10n.errorMinPassword;
                       }
                       return null;
                     },
@@ -180,13 +184,13 @@ class _LoginScreenState extends State<LoginScreen> {
                               color: Colors.white,
                             ),
                           )
-                        : const Text('Entrar'),
+                        : Text(l10n.enterButton),
                   ),
 
                   const SizedBox(height: 16),
 
                   Text(
-                    '¿No tienes cuenta? Pídele a tu jefe de gestión que la cree por ti.',
+                    l10n.noAccountHint,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: colorScheme.onSurfaceVariant,

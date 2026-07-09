@@ -41,6 +41,10 @@ dependencies:
   connectivity_plus: ^7.2.0
   image_picker: ^1.2.3
   table_calendar: ^3.2.0
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
+  shared_preferences: ^2.5.5
 
 dev_dependencies:
   flutter_test:
@@ -63,6 +67,7 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+  generate: true
 
   assets:
     - assets/images/
