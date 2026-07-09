@@ -116,14 +116,10 @@ class ActividadService {
     await _actividades.add(actividad.toMap());
   }
 
-  /// Elimina una actividad y toda su subcolección de inscripciones.
-  /// Firestore no borra subcolecciones automáticamente al eliminar el
-  /// documento padre, así que hay que hacerlo a mano.
   Future<void> eliminarActividad(String actividadId) async {
     final actividadRef = _actividades.doc(actividadId);
     final inscripcionesRef = actividadRef.collection('inscripciones');
 
-    // Borramos en tandas de 500 (límite de un batch de Firestore).
     const tamanoLote = 500;
     while (true) {
       final snap = await inscripcionesRef.limit(tamanoLote).get();
