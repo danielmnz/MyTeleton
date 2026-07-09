@@ -6,8 +6,6 @@ import 'package:myteleton/models/usuario_model.dart';
 class UsuarioService {
   final _db = FirebaseFirestore.instance;
 
-  /// Obtiene el UsuarioModel (con su rol) del usuario actualmente logeado.
-  /// Devuelve null si no hay sesión o si el documento aún no existe en Firestore.
   Future<UsuarioModel?> obtenerUsuarioActual() async {
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) return null;
@@ -18,12 +16,6 @@ class UsuarioService {
     return UsuarioModel.fromFirestore(doc);
   }
 
-  /// Crea un usuario nuevo (Auth + Firestore) SIN cerrar la sesión de quien
-  /// lo está creando (normalmente el jefe de gestión).
-  ///
-  /// Truco: usamos una instancia secundaria de Firebase ("app temporal")
-  /// solo para el alta. Como esa instancia tiene su propio FirebaseAuth,
-  /// no toca la sesión principal de la app.
   Future<void> crearUsuario({
     required String nombre,
     required String email,
@@ -59,14 +51,33 @@ class UsuarioService {
         creadoEn: DateTime.now(),
       );
 
-      // Guardamos el documento del usuario en la colección "usuarios"
       await _db.collection('usuarios').doc(nuevoUid).set(nuevoUsuario.toMap());
 
-      // Cerramos sesión en la app temporal (no afecta la sesión principal)
       await tempAuth.signOut();
     } finally {
-      // Muy importante: eliminar la app temporal para no dejarla colgada
       await tempApp?.delete();
     }
   }
+
+  Future<void> actualizarNombre({
+    required String uid,
+    required String nombre,
+  }) async {
+    await _db.collection('usuarios').doc(uid).update({'nombre': nombre});
+  }
+
+  // Future<void> actualizarEmail({
+  //   required String uid,
+  //   required String nuevoEmail,
+  // }) async {
+  //   final user = FirebaseAuth.instance.currentUser;
+  //   if (user == null) {
+  //     throw Exception('No hay una sesión activa.');
+  //   }
+  //
+  //   await user.verifyBeforeUpdateEmail(nuevoEmail.trim());
+  //   await _db.collection('usuarios').doc(uid).update({
+  //     'email': nuevoEmail.trim(),
+  //   });
+  // }
 }
