@@ -16,7 +16,7 @@ class ProgramsScreen extends StatelessWidget {
       "imagen": "assets/images/anfitriones.png",
     },
     {
-      "nombre": "Familias",
+      "nombre": "Servicios",
       "descripcion": "Apoyo a familias",
       "imagen": "assets/images/familias.png",
     },

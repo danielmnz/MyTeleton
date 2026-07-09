@@ -15,6 +15,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   UsuarioModel? _usuario;
   bool _isLoading = true;
   String? _errorMessage;
+  bool _guardandoNombre = false;
 
   @override
   void initState() {
@@ -35,14 +36,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
           throw Exception('timeout');
         },
       );
+
       if (!mounted) return;
+
       setState(() {
         _usuario = usuario;
         _isLoading = false;
       });
     } catch (e) {
       if (!mounted) return;
+
       final esTimeout = e.toString().contains('timeout');
+
       setState(() {
         _errorMessage = esTimeout
             ? 'La conexión está tardando más de lo normal. Verifica tu internet e intenta de nuevo.'
@@ -63,21 +68,135 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
+  void _mostrarMensaje(String mensaje) {
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(mensaje)),
+    );
+  }
+
+  Future<void> _guardarNombre(String nuevoNombre) async {
+    final usuario = _usuario;
+    if (usuario == null) return;
+
+    setState(() {
+      _guardandoNombre = true;
+    });
+
+    try {
+      await _usuarioService
+          .actualizarNombre(
+            uid: usuario.uid,
+            nombre: nuevoNombre,
+          )
+          .timeout(
+            const Duration(seconds: 15),
+            onTimeout: () {
+              throw Exception('timeout');
+            },
+          );
+
+      if (!mounted) return;
+
+      setState(() {
+        _usuario = usuario.copyWith(nombre: nuevoNombre);
+      });
+
+      _mostrarMensaje('Nombre actualizado correctamente.');
+    } catch (e) {
+      final esTimeout = e.toString().contains('timeout');
+
+      _mostrarMensaje(
+        esTimeout
+            ? 'La conexión está tardando más de lo normal. Verifica tu internet e intenta de nuevo.'
+            : 'No se pudo actualizar el nombre.',
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _guardandoNombre = false;
+        });
+      }
+    }
+  }
+
+  void _showEditDialog({
+    required String title,
+    required String initialValue,
+    required Future<void> Function(String) onSave,
+    TextInputType keyboardType = TextInputType.text,
+  }) {
+    final TextEditingController controller = TextEditingController(
+      text: initialValue,
+    );
+
+    showDialog<String>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text(title),
+          content: TextField(
+            controller: controller,
+            keyboardType: keyboardType,
+            decoration: const InputDecoration(
+              border: OutlineInputBorder(),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                FocusScope.of(context).unfocus();
+                Navigator.pop(context);
+              },
+              child: const Text('Cancelar'),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                final String value = controller.text.trim();
+
+                if (value.isEmpty) return;
+
+                FocusScope.of(context).unfocus();
+                Navigator.pop(context, value);
+              },
+              child: const Text('Guardar'),
+            ),
+          ],
+        );
+      },
+    ).then((value) {
+      Future.delayed(const Duration(milliseconds: 300), () {
+        controller.dispose();
+      });
+
+      if (value == null || value.isEmpty) return;
+
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        onSave(value);
+      });
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    // final ImageProvider profileImage = _profileImage != null
-    //     ? FileImage(_profileImage!)
-    //     : const AssetImage('assets/images/logo_volu.png');
-
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: Stack(
           fit: StackFit.expand,
-          children: [Image.asset('assets/images/volu4.png', fit: BoxFit.cover)],
+          children: [
+            Image.asset(
+              'assets/images/volu4.png',
+              fit: BoxFit.cover,
+            ),
+          ],
         ),
         toolbarHeight: 80,
       ),
-      body: RefreshIndicator(onRefresh: _cargarUsuario, child: _buildBody()),
+      body: RefreshIndicator(
+        onRefresh: _cargarUsuario,
+        child: _buildBody(),
+      ),
     );
   }
 
@@ -102,7 +221,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     if (_errorMessage != null) {
       return ListView(
-        // ListView para que el RefreshIndicator funcione aunque no haya scroll
         children: [
           const SizedBox(height: 100),
           Center(
@@ -125,7 +243,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
       return ListView(
         children: const [
           SizedBox(height: 100),
-          Center(child: Text('No se encontró tu perfil en la base de datos.')),
+          Center(
+            child: Text('No se encontró tu perfil en la base de datos.'),
+          ),
         ],
       );
     }
@@ -138,6 +258,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       child: Column(
         children: [
           const SizedBox(height: 20),
+
           const CircleAvatar(
             radius: 60,
             backgroundImage: AssetImage('assets/images/usuario_emty.png'),
@@ -147,14 +268,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
           Text(
             usuario.nombre,
-            style: const TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+            style: const TextStyle(
+              fontSize: 26,
+              fontWeight: FontWeight.bold,
+            ),
           ),
 
           const SizedBox(height: 5),
 
           Text(
             usuario.email,
-            style: const TextStyle(color: Colors.grey, fontSize: 16),
+            style: const TextStyle(
+              color: Colors.grey,
+              fontSize: 16,
+            ),
           ),
 
           const SizedBox(height: 5),
@@ -171,28 +298,57 @@ class _ProfileScreenState extends State<ProfileScreen> {
           const SizedBox(height: 30),
 
           ListTile(
-            leading: const Icon(Icons.photo, color: Colors.white),
+            leading: const Icon(Icons.badge, color: Colors.white),
             title: const Text(
-              "Cambiar foto de perfil",
-              style: TextStyle(color: Colors.white, fontSize: 16),
+              "Cambiar nombre de usuario",
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+              ),
             ),
-            trailing: const Icon(Icons.arrow_forward_ios, color: Colors.white),
+            trailing: _guardandoNombre
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Colors.white,
+                    ),
+                  )
+                : const Icon(
+                    Icons.arrow_forward_ios,
+                    color: Colors.white,
+                  ),
             tileColor: Theme.of(context).colorScheme.primary,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
             ),
-            onTap: () {},
+            onTap: _guardandoNombre
+                ? null
+                : () {
+                    _showEditDialog(
+                      title: 'Cambiar nombre',
+                      initialValue: usuario.nombre,
+                      onSave: _guardarNombre,
+                    );
+                  },
           ),
 
           const SizedBox(height: 12),
 
           ListTile(
-            leading: const Icon(Icons.badge, color: Colors.white),
+            leading: const Icon(Icons.photo, color: Colors.white),
             title: const Text(
-              "Cambiar nombre",
-              style: TextStyle(color: Colors.white, fontSize: 16),
+              "Cambiar foto de perfil",
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+              ),
             ),
-            trailing: const Icon(Icons.arrow_forward_ios, color: Colors.white),
+            trailing: const Icon(
+              Icons.arrow_forward_ios,
+              color: Colors.white,
+            ),
             tileColor: Theme.of(context).colorScheme.primary,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
@@ -206,9 +362,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
             leading: const Icon(Icons.email, color: Colors.white),
             title: const Text(
               "Cambiar correo",
-              style: TextStyle(color: Colors.white, fontSize: 16),
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+              ),
             ),
-            trailing: const Icon(Icons.arrow_forward_ios, color: Colors.white),
+            trailing: const Icon(
+              Icons.arrow_forward_ios,
+              color: Colors.white,
+            ),
             tileColor: Theme.of(context).colorScheme.primary,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),

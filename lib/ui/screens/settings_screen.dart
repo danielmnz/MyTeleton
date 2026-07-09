@@ -4,6 +4,7 @@ import 'package:myteleton/models/usuario_model.dart';
 import 'package:myteleton/core/services/usuario_service.dart';
 import 'package:myteleton/core/locale_controller.dart';
 import 'package:myteleton/l10n/app_localizations.dart';
+import 'package:myteleton/ui/screens/profile_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -346,7 +347,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           children: [
             ListTile(
               leading: const Icon(Icons.badge),
-              title: Text(l10n.nameLabel),
+              title: Text("Perfil"),
               subtitle: Text(usuario.nombre),
               trailing: _guardando
                   ? const SizedBox(
@@ -358,20 +359,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
               onTap: _guardando
                   ? null
                   : () {
-                      _showEditDialog(
-                        title: l10n.changeNameTitle,
-                        initialValue: usuario.nombre,
-                        onSave: _guardarNombre,
+                     Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const ProfileScreen(),
+                        ),
                       );
                     },
             ),
             _divider(),
-            ListTile(
+            /*ListTile(
               leading: const Icon(Icons.email),
               title: Text(l10n.emailLabel),
               subtitle: Text(usuario.email),
             ),
             _divider(),
+            */
             ListTile(
               leading: const Icon(Icons.volunteer_activism),
               title: Text(l10n.roleLabel),
