@@ -70,6 +70,38 @@ class _ActivityScreenState extends State<ActivityScreen> {
     }
   }
 
+  Future<void> _confirmarEliminar(String actividadId, String nombre) async {
+    final confirmar = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Eliminar actividad'),
+        content: Text(
+          '¿Seguro que quieres eliminar "$nombre"? Esta acción no se puede deshacer.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancelar'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            child: const Text('Eliminar'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmar != true) return;
+
+    try {
+      await _actividadService.eliminarActividad(actividadId);
+      _mostrarMensaje('Actividad eliminada.');
+    } catch (e) {
+      _mostrarMensaje('No se pudo eliminar la actividad.');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final uid = FirebaseAuth.instance.currentUser?.uid;
@@ -132,12 +164,15 @@ class _ActivityScreenState extends State<ActivityScreen> {
                 uid: uid,
                 actividadService: _actividadService,
                 formatearFecha: _formatearFecha,
+                esJefeGestion: esJefeGestion,
                 onInscribirse: uid == null
                     ? null
                     : () => _inscribirse(actividad.id, uid),
                 onCancelar: uid == null
                     ? null
                     : () => _cancelarInscripcion(actividad.id, uid),
+                onEliminar: () =>
+                    _confirmarEliminar(actividad.id, actividad.nombre),
               );
             },
           );
@@ -152,16 +187,20 @@ class _ActividadCard extends StatelessWidget {
   final String? uid;
   final ActividadService actividadService;
   final String Function(DateTime?) formatearFecha;
+  final bool esJefeGestion;
   final VoidCallback? onInscribirse;
   final VoidCallback? onCancelar;
+  final VoidCallback? onEliminar;
 
   const _ActividadCard({
     required this.actividad,
     required this.uid,
     required this.actividadService,
     required this.formatearFecha,
+    required this.esJefeGestion,
     required this.onInscribirse,
     required this.onCancelar,
+    required this.onEliminar,
   });
 
   @override
@@ -174,9 +213,25 @@ class _ActividadCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              actividad.nombre,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Text(
+                    actividad.nombre,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                if (esJefeGestion)
+                  IconButton(
+                    icon: const Icon(Icons.delete_outline, color: Colors.red),
+                    tooltip: 'Eliminar actividad',
+                    onPressed: onEliminar,
+                  ),
+              ],
             ),
             const SizedBox(height: 6),
             if (actividad.descripcion.isNotEmpty) ...[
