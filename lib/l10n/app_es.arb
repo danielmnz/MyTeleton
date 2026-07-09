@@ -90,6 +90,58 @@
 "cancelEnrollmentButton": "Cancelar inscripción",
 "enrollButton": "Inscribirme",
 "noSlotsButton": "Sin cupo",
+"activityNameLabel": "Nombre de la actividad",
+"descriptionLabel": "Descripción",
+"locationLabel": "Ubicación",
+"programIdLabel": "ID del programa",
+"programIdHelper": "Reemplázalo por un selector cuando tengas el modelo de Programa",
+"maxCapacityLabel": "Cupo máximo",
+"selectDateTimeLabel": "Selecciona fecha y hora",
+"dateTimeSelectedLabel": "Fecha: {fecha}",
+"@dateTimeSelectedLabel": {
+  "placeholders": {
+    "fecha": {
+      "type": "String"
+    }
+  }
+},
+"errorSelectDate": "Selecciona la fecha y hora de la actividad.",
+"errorIdentifyUser": "No se pudo identificar al usuario actual.",
+"errorCreateActivity": "No se pudo crear la actividad. Intenta de nuevo.",
+"errorEnterName": "Ingresa un nombre",
+"errorEnterProgram": "Ingresa el programa",
+"errorEnterValidNumber": "Ingresa un número mayor a 0",
+"createActivityButton": "Crear actividad",
+"fullNameLabel": "Nombre completo",
+"temporaryPasswordLabel": "Contraseña temporal",
+"temporaryPasswordHelper": "El usuario podrá cambiarla después",
+"phoneOptionalLabel": "Teléfono (opcional)",
+"programIdOptionalLabel": "ID del programa (opcional)",
+"errorEnterFullName": "Ingresa el nombre",
+"errorEnterEmailField": "Ingresa el correo",
+"errorEnterPasswordField": "Ingresa una contraseña",
+"createUserSuccessMessage": "Usuario \"{nombre}\" creado con éxito",
+"@createUserSuccessMessage": {
+  "placeholders": {
+    "nombre": {
+      "type": "String"
+    }
+  }
+},
+"errorEmailInUse": "Ya existe una cuenta con ese correo.",
+"errorInvalidEmailAuth": "El correo no es válido.",
+"errorWeakPassword": "La contraseña debe tener al menos 6 caracteres.",
+"errorCreateUserGeneric": "Ocurrió un error al crear el usuario. Intenta de nuevo.",
+"aboutVersionLabel": "Versión {version}",
+"@aboutVersionLabel": {
+  "placeholders": {
+    "version": {
+      "type": "String"
+    }
+  }
+},
+"aboutDescription": "MyVolunteer es una aplicación pensada para apoyar la organización de voluntarios, programas, actividades y asistencia para todos los voluntariados",
+"aboutDevelopedBy": "Desarrollado por David y Daniel",
   "errorGeneric": "Error: {code}",
   "pendingFeature": "Función pendiente",
   "@errorGeneric": {

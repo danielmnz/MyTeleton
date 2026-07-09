@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myteleton/l10n/app_localizations.dart';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
@@ -6,6 +7,8 @@ class AboutScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: Stack(
@@ -31,15 +34,15 @@ class AboutScreen extends StatelessWidget {
 
             const SizedBox(height: 20),
 
-            const Text(
-              'MyVolunteer',
-              style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+            Text(
+              l10n.appTitle,
+              style: const TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 8),
 
             Text(
-              'Versión 0.4.0',
+              l10n.aboutVersionLabel('0.4.0'),
               style: TextStyle(fontSize: 16, color: Colors.grey[600]),
             ),
 
@@ -50,12 +53,12 @@ class AboutScreen extends StatelessWidget {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
               ),
-              child: const Padding(
-                padding: EdgeInsets.all(16),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
                 child: Text(
-                  'MyVolunteer es una aplicación pensada para apoyar la organización de voluntarios, programas, actividades y asistencia para todos los voluntariados',
+                  l10n.aboutDescription,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 17, height: 1.4),
+                  style: const TextStyle(fontSize: 17, height: 1.4),
                 ),
               ),
             ),
@@ -63,8 +66,8 @@ class AboutScreen extends StatelessWidget {
             const SizedBox(height: 30),
 
             Text(
-              'Desarrollado por David y Daniel',
-              style: TextStyle(
+              l10n.aboutDevelopedBy,
+              style: const TextStyle(
                 fontSize: 15,
                 color: Colors.black,
                 fontStyle: FontStyle.italic,

@@ -217,6 +217,110 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noSlotsButton => 'No slots';
 
   @override
+  String get activityNameLabel => 'Activity name';
+
+  @override
+  String get descriptionLabel => 'Description';
+
+  @override
+  String get locationLabel => 'Location';
+
+  @override
+  String get programIdLabel => 'Program ID';
+
+  @override
+  String get programIdHelper =>
+      'Replace this with a picker once you have the Program model';
+
+  @override
+  String get maxCapacityLabel => 'Maximum capacity';
+
+  @override
+  String get selectDateTimeLabel => 'Select date and time';
+
+  @override
+  String dateTimeSelectedLabel(String fecha) {
+    return 'Date: $fecha';
+  }
+
+  @override
+  String get errorSelectDate => 'Select the date and time of the activity.';
+
+  @override
+  String get errorIdentifyUser => 'Could not identify the current user.';
+
+  @override
+  String get errorCreateActivity =>
+      'Could not create the activity. Please try again.';
+
+  @override
+  String get errorEnterName => 'Enter a name';
+
+  @override
+  String get errorEnterProgram => 'Enter the program';
+
+  @override
+  String get errorEnterValidNumber => 'Enter a number greater than 0';
+
+  @override
+  String get createActivityButton => 'Create activity';
+
+  @override
+  String get fullNameLabel => 'Full name';
+
+  @override
+  String get temporaryPasswordLabel => 'Temporary password';
+
+  @override
+  String get temporaryPasswordHelper =>
+      'The user will be able to change it later';
+
+  @override
+  String get phoneOptionalLabel => 'Phone (optional)';
+
+  @override
+  String get programIdOptionalLabel => 'Program ID (optional)';
+
+  @override
+  String get errorEnterFullName => 'Enter the name';
+
+  @override
+  String get errorEnterEmailField => 'Enter the email';
+
+  @override
+  String get errorEnterPasswordField => 'Enter a password';
+
+  @override
+  String createUserSuccessMessage(String nombre) {
+    return 'User \"$nombre\" created successfully';
+  }
+
+  @override
+  String get errorEmailInUse => 'An account with that email already exists.';
+
+  @override
+  String get errorInvalidEmailAuth => 'The email is not valid.';
+
+  @override
+  String get errorWeakPassword => 'Password must be at least 6 characters.';
+
+  @override
+  String get errorCreateUserGeneric =>
+      'An error occurred while creating the user. Please try again.';
+
+  @override
+  String aboutVersionLabel(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get aboutDescription =>
+      'MyVolunteer is an app designed to support the organization of volunteers, programs, activities, and attendance for all volunteer work.';
+
+  @override
+  String get aboutDevelopedBy => 'Developed by David and Daniel';
+
+  @override
   String errorGeneric(String code) {
     return 'Error: $code';
   }
