@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:myteleton/models/usuario_model.dart';
 import 'package:myteleton/core/services/usuario_service.dart';
+import 'package:myteleton/l10n/app_localizations.dart';
 
 class CrearUsuarioScreen extends StatefulWidget {
   const CrearUsuarioScreen({super.key});
@@ -36,6 +37,8 @@ class _CrearUsuarioScreenState extends State<CrearUsuarioScreen> {
   Future<void> _crearUsuario() async {
     if (!_formKey.currentState!.validate()) return;
 
+    final l10n = AppLocalizations.of(context)!;
+
     setState(() {
       _isLoading = true;
       _errorMessage = null;
@@ -57,11 +60,10 @@ class _CrearUsuarioScreenState extends State<CrearUsuarioScreen> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Usuario "${_nombreController.text}" creado con éxito'),
+          content: Text(l10n.createUserSuccessMessage(_nombreController.text)),
         ),
       );
 
-      // Limpiar el formulario para crear otro usuario si se desea
       _formKey.currentState!.reset();
       _nombreController.clear();
       _emailController.clear();
@@ -73,7 +75,7 @@ class _CrearUsuarioScreenState extends State<CrearUsuarioScreen> {
       });
     } on Exception catch (e) {
       setState(() {
-        _errorMessage = _traducirError(e.toString());
+        _errorMessage = _traducirError(l10n, e.toString());
       });
     } finally {
       if (mounted) {
@@ -84,29 +86,30 @@ class _CrearUsuarioScreenState extends State<CrearUsuarioScreen> {
     }
   }
 
-  String _traducirError(String error) {
+  String _traducirError(AppLocalizations l10n, String error) {
     if (error.contains('email-already-in-use')) {
-      return 'Ya existe una cuenta con ese correo.';
+      return l10n.errorEmailInUse;
     }
     if (error.contains('invalid-email')) {
-      return 'El correo no es válido.';
+      return l10n.errorInvalidEmailAuth;
     }
     if (error.contains('weak-password')) {
-      return 'La contraseña debe tener al menos 6 caracteres.';
+      return l10n.errorWeakPassword;
     }
-    return 'Ocurrió un error al crear el usuario. Intenta de nuevo.';
+    return l10n.errorCreateUserGeneric;
   }
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(
         backgroundColor: colorScheme.primary,
-        title: const Text(
-          "Crear usuario",
-          style: TextStyle(color: Colors.white),
+        title: Text(
+          l10n.createUser,
+          style: const TextStyle(color: Colors.white),
         ),
         iconTheme: const IconThemeData(color: Colors.white),
       ),
@@ -120,14 +123,14 @@ class _CrearUsuarioScreenState extends State<CrearUsuarioScreen> {
               children: [
                 TextFormField(
                   controller: _nombreController,
-                  decoration: const InputDecoration(
-                    labelText: 'Nombre completo',
-                    prefixIcon: Icon(Icons.person_outline),
-                    border: OutlineInputBorder(),
+                  decoration: InputDecoration(
+                    labelText: l10n.fullNameLabel,
+                    prefixIcon: const Icon(Icons.person_outline),
+                    border: const OutlineInputBorder(),
                   ),
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return 'Ingresa el nombre';
+                      return l10n.errorEnterFullName;
                     }
                     return null;
                   },
@@ -137,17 +140,17 @@ class _CrearUsuarioScreenState extends State<CrearUsuarioScreen> {
                 TextFormField(
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(
-                    labelText: 'Correo electrónico',
-                    prefixIcon: Icon(Icons.email_outlined),
-                    border: OutlineInputBorder(),
+                  decoration: InputDecoration(
+                    labelText: l10n.emailLabel,
+                    prefixIcon: const Icon(Icons.email_outlined),
+                    border: const OutlineInputBorder(),
                   ),
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return 'Ingresa el correo';
+                      return l10n.errorEnterEmailField;
                     }
                     if (!value.contains('@')) {
-                      return 'Correo no válido';
+                      return l10n.errorInvalidEmail;
                     }
                     return null;
                   },
@@ -157,18 +160,18 @@ class _CrearUsuarioScreenState extends State<CrearUsuarioScreen> {
                 TextFormField(
                   controller: _passwordController,
                   obscureText: true,
-                  decoration: const InputDecoration(
-                    labelText: 'Contraseña temporal',
-                    prefixIcon: Icon(Icons.lock_outline),
-                    border: OutlineInputBorder(),
-                    helperText: 'El usuario podrá cambiarla después',
+                  decoration: InputDecoration(
+                    labelText: l10n.temporaryPasswordLabel,
+                    prefixIcon: const Icon(Icons.lock_outline),
+                    border: const OutlineInputBorder(),
+                    helperText: l10n.temporaryPasswordHelper,
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Ingresa una contraseña';
+                      return l10n.errorEnterPasswordField;
                     }
                     if (value.length < 6) {
-                      return 'Mínimo 6 caracteres';
+                      return l10n.errorMinPassword;
                     }
                     return null;
                   },
@@ -178,33 +181,33 @@ class _CrearUsuarioScreenState extends State<CrearUsuarioScreen> {
                 TextFormField(
                   controller: _telefonoController,
                   keyboardType: TextInputType.phone,
-                  decoration: const InputDecoration(
-                    labelText: 'Teléfono (opcional)',
-                    prefixIcon: Icon(Icons.phone_outlined),
-                    border: OutlineInputBorder(),
+                  decoration: InputDecoration(
+                    labelText: l10n.phoneOptionalLabel,
+                    prefixIcon: const Icon(Icons.phone_outlined),
+                    border: const OutlineInputBorder(),
                   ),
                 ),
                 const SizedBox(height: 16),
 
                 DropdownButtonFormField<RolUsuario>(
                   initialValue: _rolSeleccionado,
-                  decoration: const InputDecoration(
-                    labelText: 'Rol',
-                    prefixIcon: Icon(Icons.badge_outlined),
-                    border: OutlineInputBorder(),
+                  decoration: InputDecoration(
+                    labelText: l10n.roleLabel,
+                    prefixIcon: const Icon(Icons.badge_outlined),
+                    border: const OutlineInputBorder(),
                   ),
-                  items: const [
+                  items: [
                     DropdownMenuItem(
                       value: RolUsuario.voluntario,
-                      child: Text('Voluntario'),
+                      child: Text(l10n.roleVoluntario),
                     ),
                     DropdownMenuItem(
                       value: RolUsuario.coordinador,
-                      child: Text('Coordinador'),
+                      child: Text(l10n.roleCoordinador),
                     ),
                     DropdownMenuItem(
                       value: RolUsuario.jefeGestion,
-                      child: Text('Jefe de gestión'),
+                      child: Text(l10n.roleJefeGestion),
                     ),
                   ],
                   onChanged: (value) {
@@ -216,14 +219,13 @@ class _CrearUsuarioScreenState extends State<CrearUsuarioScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // El ID de programa no aplica para jefe de gestión
                 if (_rolSeleccionado != RolUsuario.jefeGestion)
                   TextFormField(
                     controller: _programaIdController,
-                    decoration: const InputDecoration(
-                      labelText: 'ID del programa (opcional)',
-                      prefixIcon: Icon(Icons.groups_outlined),
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: l10n.programIdOptionalLabel,
+                      prefixIcon: const Icon(Icons.groups_outlined),
+                      border: const OutlineInputBorder(),
                     ),
                   ),
                 const SizedBox(height: 12),
@@ -254,7 +256,7 @@ class _CrearUsuarioScreenState extends State<CrearUsuarioScreen> {
                             color: Colors.white,
                           ),
                         )
-                      : const Text('Crear usuario'),
+                      : Text(l10n.createUser),
                 ),
               ],
             ),

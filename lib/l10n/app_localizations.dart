@@ -494,6 +494,192 @@ abstract class AppLocalizations {
   /// **'Sin cupo'**
   String get noSlotsButton;
 
+  /// No description provided for @activityNameLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre de la actividad'**
+  String get activityNameLabel;
+
+  /// No description provided for @descriptionLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Descripción'**
+  String get descriptionLabel;
+
+  /// No description provided for @locationLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Ubicación'**
+  String get locationLabel;
+
+  /// No description provided for @programIdLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'ID del programa'**
+  String get programIdLabel;
+
+  /// No description provided for @programIdHelper.
+  ///
+  /// In es, this message translates to:
+  /// **'Reemplázalo por un selector cuando tengas el modelo de Programa'**
+  String get programIdHelper;
+
+  /// No description provided for @maxCapacityLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cupo máximo'**
+  String get maxCapacityLabel;
+
+  /// No description provided for @selectDateTimeLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona fecha y hora'**
+  String get selectDateTimeLabel;
+
+  /// No description provided for @dateTimeSelectedLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha: {fecha}'**
+  String dateTimeSelectedLabel(String fecha);
+
+  /// No description provided for @errorSelectDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona la fecha y hora de la actividad.'**
+  String get errorSelectDate;
+
+  /// No description provided for @errorIdentifyUser.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo identificar al usuario actual.'**
+  String get errorIdentifyUser;
+
+  /// No description provided for @errorCreateActivity.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo crear la actividad. Intenta de nuevo.'**
+  String get errorCreateActivity;
+
+  /// No description provided for @errorEnterName.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresa un nombre'**
+  String get errorEnterName;
+
+  /// No description provided for @errorEnterProgram.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresa el programa'**
+  String get errorEnterProgram;
+
+  /// No description provided for @errorEnterValidNumber.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresa un número mayor a 0'**
+  String get errorEnterValidNumber;
+
+  /// No description provided for @createActivityButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear actividad'**
+  String get createActivityButton;
+
+  /// No description provided for @fullNameLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre completo'**
+  String get fullNameLabel;
+
+  /// No description provided for @temporaryPasswordLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Contraseña temporal'**
+  String get temporaryPasswordLabel;
+
+  /// No description provided for @temporaryPasswordHelper.
+  ///
+  /// In es, this message translates to:
+  /// **'El usuario podrá cambiarla después'**
+  String get temporaryPasswordHelper;
+
+  /// No description provided for @phoneOptionalLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Teléfono (opcional)'**
+  String get phoneOptionalLabel;
+
+  /// No description provided for @programIdOptionalLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'ID del programa (opcional)'**
+  String get programIdOptionalLabel;
+
+  /// No description provided for @errorEnterFullName.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresa el nombre'**
+  String get errorEnterFullName;
+
+  /// No description provided for @errorEnterEmailField.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresa el correo'**
+  String get errorEnterEmailField;
+
+  /// No description provided for @errorEnterPasswordField.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresa una contraseña'**
+  String get errorEnterPasswordField;
+
+  /// No description provided for @createUserSuccessMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario \"{nombre}\" creado con éxito'**
+  String createUserSuccessMessage(String nombre);
+
+  /// No description provided for @errorEmailInUse.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya existe una cuenta con ese correo.'**
+  String get errorEmailInUse;
+
+  /// No description provided for @errorInvalidEmailAuth.
+  ///
+  /// In es, this message translates to:
+  /// **'El correo no es válido.'**
+  String get errorInvalidEmailAuth;
+
+  /// No description provided for @errorWeakPassword.
+  ///
+  /// In es, this message translates to:
+  /// **'La contraseña debe tener al menos 6 caracteres.'**
+  String get errorWeakPassword;
+
+  /// No description provided for @errorCreateUserGeneric.
+  ///
+  /// In es, this message translates to:
+  /// **'Ocurrió un error al crear el usuario. Intenta de nuevo.'**
+  String get errorCreateUserGeneric;
+
+  /// No description provided for @aboutVersionLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Versión {version}'**
+  String aboutVersionLabel(String version);
+
+  /// No description provided for @aboutDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'MyVolunteer es una aplicación pensada para apoyar la organización de voluntarios, programas, actividades y asistencia para todos los voluntariados'**
+  String get aboutDescription;
+
+  /// No description provided for @aboutDevelopedBy.
+  ///
+  /// In es, this message translates to:
+  /// **'Desarrollado por David y Daniel'**
+  String get aboutDevelopedBy;
+
   /// No description provided for @errorGeneric.
   ///
   /// In es, this message translates to:

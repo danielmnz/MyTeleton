@@ -218,6 +218,110 @@ class AppLocalizationsEs extends AppLocalizations {
   String get noSlotsButton => 'Sin cupo';
 
   @override
+  String get activityNameLabel => 'Nombre de la actividad';
+
+  @override
+  String get descriptionLabel => 'Descripción';
+
+  @override
+  String get locationLabel => 'Ubicación';
+
+  @override
+  String get programIdLabel => 'ID del programa';
+
+  @override
+  String get programIdHelper =>
+      'Reemplázalo por un selector cuando tengas el modelo de Programa';
+
+  @override
+  String get maxCapacityLabel => 'Cupo máximo';
+
+  @override
+  String get selectDateTimeLabel => 'Selecciona fecha y hora';
+
+  @override
+  String dateTimeSelectedLabel(String fecha) {
+    return 'Fecha: $fecha';
+  }
+
+  @override
+  String get errorSelectDate => 'Selecciona la fecha y hora de la actividad.';
+
+  @override
+  String get errorIdentifyUser => 'No se pudo identificar al usuario actual.';
+
+  @override
+  String get errorCreateActivity =>
+      'No se pudo crear la actividad. Intenta de nuevo.';
+
+  @override
+  String get errorEnterName => 'Ingresa un nombre';
+
+  @override
+  String get errorEnterProgram => 'Ingresa el programa';
+
+  @override
+  String get errorEnterValidNumber => 'Ingresa un número mayor a 0';
+
+  @override
+  String get createActivityButton => 'Crear actividad';
+
+  @override
+  String get fullNameLabel => 'Nombre completo';
+
+  @override
+  String get temporaryPasswordLabel => 'Contraseña temporal';
+
+  @override
+  String get temporaryPasswordHelper => 'El usuario podrá cambiarla después';
+
+  @override
+  String get phoneOptionalLabel => 'Teléfono (opcional)';
+
+  @override
+  String get programIdOptionalLabel => 'ID del programa (opcional)';
+
+  @override
+  String get errorEnterFullName => 'Ingresa el nombre';
+
+  @override
+  String get errorEnterEmailField => 'Ingresa el correo';
+
+  @override
+  String get errorEnterPasswordField => 'Ingresa una contraseña';
+
+  @override
+  String createUserSuccessMessage(String nombre) {
+    return 'Usuario \"$nombre\" creado con éxito';
+  }
+
+  @override
+  String get errorEmailInUse => 'Ya existe una cuenta con ese correo.';
+
+  @override
+  String get errorInvalidEmailAuth => 'El correo no es válido.';
+
+  @override
+  String get errorWeakPassword =>
+      'La contraseña debe tener al menos 6 caracteres.';
+
+  @override
+  String get errorCreateUserGeneric =>
+      'Ocurrió un error al crear el usuario. Intenta de nuevo.';
+
+  @override
+  String aboutVersionLabel(String version) {
+    return 'Versión $version';
+  }
+
+  @override
+  String get aboutDescription =>
+      'MyVolunteer es una aplicación pensada para apoyar la organización de voluntarios, programas, actividades y asistencia para todos los voluntariados';
+
+  @override
+  String get aboutDevelopedBy => 'Desarrollado por David y Daniel';
+
+  @override
   String errorGeneric(String code) {
     return 'Error: $code';
   }

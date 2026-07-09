@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:myteleton/models/actividad_model.dart';
 import 'package:myteleton/core/services/actividad_service.dart';
+import 'package:myteleton/l10n/app_localizations.dart';
 
 class CrearActividadScreen extends StatefulWidget {
   const CrearActividadScreen({super.key});
@@ -62,19 +63,17 @@ class _CrearActividadScreenState extends State<CrearActividadScreen> {
   }
 
   Future<void> _guardar() async {
+    final l10n = AppLocalizations.of(context)!;
+
     if (!_formKey.currentState!.validate()) return;
     if (_fechaSeleccionada == null) {
-      setState(
-        () => _errorMessage = 'Selecciona la fecha y hora de la actividad.',
-      );
+      setState(() => _errorMessage = l10n.errorSelectDate);
       return;
     }
 
     final uid = FirebaseAuth.instance.currentUser?.uid;
     if (uid == null) {
-      setState(
-        () => _errorMessage = 'No se pudo identificar al usuario actual.',
-      );
+      setState(() => _errorMessage = l10n.errorIdentifyUser);
       return;
     }
 
@@ -101,7 +100,7 @@ class _CrearActividadScreenState extends State<CrearActividadScreen> {
       Navigator.pop(context);
     } catch (e) {
       setState(() {
-        _errorMessage = 'No se pudo crear la actividad. Intenta de nuevo.';
+        _errorMessage = l10n.errorCreateActivity;
       });
     } finally {
       if (mounted) {
@@ -112,8 +111,10 @@ class _CrearActividadScreenState extends State<CrearActividadScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Nueva actividad')),
+      appBar: AppBar(title: Text(l10n.newActivityButton)),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Form(
@@ -123,56 +124,55 @@ class _CrearActividadScreenState extends State<CrearActividadScreen> {
             children: [
               TextFormField(
                 controller: _nombreController,
-                decoration: const InputDecoration(
-                  labelText: 'Nombre de la actividad',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: l10n.activityNameLabel,
+                  border: const OutlineInputBorder(),
                 ),
                 validator: (value) => (value == null || value.trim().isEmpty)
-                    ? 'Ingresa un nombre'
+                    ? l10n.errorEnterName
                     : null,
               ),
               const SizedBox(height: 12),
               TextFormField(
                 controller: _descripcionController,
                 maxLines: 3,
-                decoration: const InputDecoration(
-                  labelText: 'Descripción',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: l10n.descriptionLabel,
+                  border: const OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 12),
               TextFormField(
                 controller: _ubicacionController,
-                decoration: const InputDecoration(
-                  labelText: 'Ubicación',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: l10n.locationLabel,
+                  border: const OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 12),
               TextFormField(
                 controller: _idProgramaController,
-                decoration: const InputDecoration(
-                  labelText: 'ID del programa',
-                  border: OutlineInputBorder(),
-                  helperText:
-                      'Reemplázalo por un selector cuando tengas el modelo de Programa',
+                decoration: InputDecoration(
+                  labelText: l10n.programIdLabel,
+                  border: const OutlineInputBorder(),
+                  helperText: l10n.programIdHelper,
                 ),
                 validator: (value) => (value == null || value.trim().isEmpty)
-                    ? 'Ingresa el programa'
+                    ? l10n.errorEnterProgram
                     : null,
               ),
               const SizedBox(height: 12),
               TextFormField(
                 controller: _cupoController,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
-                  labelText: 'Cupo máximo',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: l10n.maxCapacityLabel,
+                  border: const OutlineInputBorder(),
                 ),
                 validator: (value) {
                   final numero = int.tryParse(value?.trim() ?? '');
                   if (numero == null || numero <= 0) {
-                    return 'Ingresa un número mayor a 0';
+                    return l10n.errorEnterValidNumber;
                   }
                   return null;
                 },
@@ -182,9 +182,11 @@ class _CrearActividadScreenState extends State<CrearActividadScreen> {
                 contentPadding: EdgeInsets.zero,
                 title: Text(
                   _fechaSeleccionada == null
-                      ? 'Selecciona fecha y hora'
-                      : 'Fecha: ${_fechaSeleccionada!.day}/${_fechaSeleccionada!.month}/${_fechaSeleccionada!.year} '
-                            '${_fechaSeleccionada!.hour.toString().padLeft(2, '0')}:${_fechaSeleccionada!.minute.toString().padLeft(2, '0')}',
+                      ? l10n.selectDateTimeLabel
+                      : l10n.dateTimeSelectedLabel(
+                          '${_fechaSeleccionada!.day}/${_fechaSeleccionada!.month}/${_fechaSeleccionada!.year} '
+                          '${_fechaSeleccionada!.hour.toString().padLeft(2, '0')}:${_fechaSeleccionada!.minute.toString().padLeft(2, '0')}',
+                        ),
                 ),
                 trailing: const Icon(Icons.calendar_today),
                 onTap: _seleccionarFecha,
@@ -202,7 +204,7 @@ class _CrearActividadScreenState extends State<CrearActividadScreen> {
                         height: 20,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Text('Crear actividad'),
+                    : Text(l10n.createActivityButton),
               ),
             ],
           ),
