@@ -206,6 +206,7 @@ Servicios utilizados:
 
 ## Diagrama de flujo
 
+```mermaid
 flowchart TB
 
     A["Abrir aplicación"] --> B["Splash Screen"]
@@ -221,7 +222,6 @@ flowchart TB
     E --> H["Actividades"]
     E --> I["Asistencia"]
     E --> J["Calendario personal"]
-
     E --> K["Menú lateral"]
 
     K --> L["Perfil"]
@@ -248,3 +248,4 @@ flowchart TB
     P --> W
     V --> W
     U --> W
+```
