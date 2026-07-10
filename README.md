@@ -12,9 +12,21 @@ Utiliza Firebase para manejar autenticación y almacenamiento de información, p
 
 ## Instrucciones de uso
 
-Al abrir la aplicación, se muestra una pantalla de carga inicial con el logo de la app. Luego, verifica si existe una sesión iniciada.
+### Instalación de la app
+
+Para instalar la aplicación, debe dirigirse al apartado de "Releases" al costado derecho de la página, ahí encontrará el archivo "myVolunteer.apk", descargando dicho archivo desde su celular. Una vez instalado ya puede comenzar a hacer uso de la aplicación.
+
+### Uso de la app
+
+Al abrir la aplicación, se muestra una pantalla de carga inicial con el logo de la app. Luego, verifica si existe una sesión iniciada. 
 
 Si el usuario no ha iniciado sesión, se muestra la pantalla de login. Para acceder, debe ingresar su correo y contraseña. Las cuentas son creadas previamente por un usuario con rol de jefe de gestión.
+
+En caso de que no, el usuario y contraseña de testeo es:
+- usuario: prueba.user@user.com
+- contraseña: 111111
+
+*Si requiere iniciar sesión como administrador (jefe de gestión), contactar a los desarrolladores*
 
 Una vez iniciada la sesión, el usuario accede a la pantalla principal, donde puede entrar a las siguientes secciones:
 - Programas
