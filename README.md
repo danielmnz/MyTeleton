@@ -204,32 +204,47 @@ Servicios utilizados:
 - intl
 - image_picker
 
-## Estado actual del proyecto
+## Diagrama de flujo
 
-Actualmente, MyVolunteer cuenta con:
-- Pantalla de carga inicial.
-- Inicio de sesión con Firebase.
-- Control de sesión mediante AuthGate.
-- Pantalla principal con navegación.
-- Perfil conectado al usuario actual.
-- Listado de programas.
-- Detalle base de programa.
-- Listado de actividades activas.
-- Inscripción y cancelación de inscripción a actividades.
-- Creación de actividades para jefe de gestión.
-- Creación de usuarios para jefe de gestión.
-- Calendario personal de actividades inscritas.
-- Banner de conexión a internet.
-- Pantalla de configuración.
-- Pantalla acerca de.
+flowchart TB
 
-## Futuras mejoras
-- Implementar completamente la pantalla de asistencia.
-- Guardar cambios de perfil como foto, nombre y correo.
-- Conectar configuración con persistencia local.
-- Implementar modo oscuro real.
-- Agregar notificaciones para actividades.
-- Mejorar el detalle de programas.
-- Agregar bitácoras por programa.
-- Mejorar el diseño visual general.
-- Agregar mayor control de permisos según rol.
+    A["Abrir aplicación"] --> B["Splash Screen"]
+    B --> C["AuthGate"]
+
+    C -->|Sin sesión| D["Login"]
+    C -->|Con sesión iniciada| E["Home"]
+
+    D -->|Correo y contraseña| F["Firebase Authentication"]
+    F -->|Login correcto| E
+
+    E --> G["Programas"]
+    E --> H["Actividades"]
+    E --> I["Asistencia"]
+    E --> J["Calendario personal"]
+
+    E --> K["Menú lateral"]
+
+    K --> L["Perfil"]
+    K --> M["Configuración"]
+    K --> N["Acerca de"]
+    K --> O["Cerrar sesión"]
+
+    K -->|Solo jefe de gestión| P["Crear usuario"]
+
+    H --> Q["Ver actividades activas"]
+    Q --> R["Inscribirse a actividad"]
+    Q --> S["Cancelar inscripción"]
+
+    H -->|Solo jefe de gestión| T["Crear actividad"]
+
+    J --> U["Ver actividades inscritas por fecha"]
+
+    L --> V["Ver nombre, correo y rol"]
+
+    Q --> W["Cloud Firestore"]
+    R --> W
+    S --> W
+    T --> W
+    P --> W
+    V --> W
+    U --> W
