@@ -17,7 +17,6 @@ Al abrir la aplicación, se muestra una pantalla de carga inicial con el logo de
 Si el usuario no ha iniciado sesión, se muestra la pantalla de login. Para acceder, debe ingresar su correo y contraseña. Las cuentas son creadas previamente por un usuario con rol de jefe de gestión.
 
 Una vez iniciada la sesión, el usuario accede a la pantalla principal, donde puede entrar a las siguientes secciones:
-
 - Programas
 - Actividades
 - Asistencia
@@ -43,7 +42,6 @@ También cuenta con un menú lateral desde donde se puede acceder al perfil, con
 ##### Perfil
 
 La pantalla de perfil muestra la información del usuario actual, como:
-
 - Nombre
 - Correo
 - Rol
@@ -68,7 +66,6 @@ La pantalla de detalle de programa muestra información base del programa selecc
 La pantalla de actividades muestra las actividades activas disponibles para los voluntarios.
 
 Cada actividad puede mostrar:
-
 - Nombre
 - Descripción
 - Fecha y hora
@@ -85,7 +82,6 @@ Si el usuario tiene rol de jefe de gestión, se muestra un botón para crear una
 La pantalla de creación de actividades permite registrar una nueva actividad en el sistema.
 
 El formulario solicita:
-
 - Nombre de la actividad
 - Descripción
 - Ubicación
@@ -107,7 +103,6 @@ Las actividades se agrupan por día y se muestran usando una vista mensual. Al s
 La pantalla de crear usuario permite que un jefe de gestión registre nuevos usuarios en la aplicación.
 
 El formulario solicita:
-
 - Nombre completo
 - Correo electrónico
 - Contraseña temporal
@@ -116,7 +111,6 @@ El formulario solicita:
 - ID de programa, si corresponde
 
 Los roles disponibles son:
-
 - Jefe de gestión
 - Coordinador
 - Voluntario
@@ -130,7 +124,6 @@ La pantalla de asistencia existe como sección base dentro de la aplicación.
 La pantalla de configuración permite modificar datos y preferencias de forma temporal.
 
 Incluye opciones como:
-
 - Cambiar nombre
 - Cambiar correo
 - Cambiar rol
@@ -143,7 +136,6 @@ Algunas funciones aún están preparadas como base visual y pueden conectarse m�
 ##### Acerca de
 
 La pantalla Acerca de muestra información general del proyecto:
-
 - Nombre de la aplicación
 - Versión
 - Descripción
@@ -173,22 +165,15 @@ La pantalla Acerca de muestra información general del proyecto:
 ### Historias de usuario
 
 - "Como voluntario, quiero ver las actividades disponibles para poder inscribirme en ellas".
-
 - "Como usuario, quiero ver un calendario con mis actividades inscritas para organizar mejor mi tiempo".
-
 - "Como jefe de gestión, quiero crear usuarios para administrar el acceso a la aplicación".
-
 - "Como jefe de gestión, quiero crear actividades para que los voluntarios puedan inscribirse".
 
 ## Investigación
 
-### Aplicaciones similares
-
-Existen aplicaciones como Google Calendar, Trello o distintas herramientas de organización de equipos que permiten gestionar eventos, tareas y usuarios.
-
-Sin embargo, estas herramientas suelen ser generales y no están pensadas directamente para el contexto de voluntariados.
-
 ### Diferencias con MyVolunteer
+
+Existen aplicaciones como Google Calendar, Trello o distintas herramientas de organización de equipos que permiten gestionar eventos, tareas y usuarios. Sin embargo, estas herramientas suelen ser generales y no están pensadas directamente para el contexto de voluntariados.
 
 MyVolunteer se diferencia porque está enfocada en la gestión de voluntarios, programas, actividades e inscripciones dentro de una organización social.
 
@@ -205,7 +190,6 @@ Flutter fue utilizado como framework principal para desarrollar la aplicación m
 Firebase se utiliza para manejar autenticación y almacenamiento de datos.
 
 Servicios utilizados:
-
 - Firebase Core
 - Firebase Authentication
 - Cloud Firestore
@@ -223,7 +207,6 @@ Servicios utilizados:
 ## Estado actual del proyecto
 
 Actualmente, MyVolunteer cuenta con:
-
 - Pantalla de carga inicial.
 - Inicio de sesión con Firebase.
 - Control de sesión mediante AuthGate.
